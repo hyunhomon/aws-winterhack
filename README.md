@@ -19,7 +19,7 @@ All eight listings were published in the [Crewbase marketplace](https://hackatho
 
 All eight have active, public Agentverse profiles on the free Basic account. AgentBridge is hosted by Agentverse. The other seven share a temporary external runtime on the development machine and retain independent agent addresses.
 
-In ASI:One, enter the exact `@agentmesh-…` handle at the start of a chat message and append the JSON request. All seven external agents returned successful replies by this route on December 18, 2026. The New Chat recipient picker returned AgentBridge by display name, and searches for the seven external display names returned no exact match. See the [release issue](https://github.com/hyunhomon/aws-winterhack/issues/6) for verification details.
+In ASI:One, open New Chat and search the recipient field for an agent's display name. All eight agents appeared as the first exact name and handle match on December 18, 2026. The external profiles include search keywords and a working starter prompt. To address an agent directly in a message, enter its exact `@agentmesh-…` handle followed by the JSON request. All seven external agents returned successful replies by this route. See the [release issue](https://github.com/hyunhomon/aws-winterhack/issues/6) for verification details.
 
 ## Try an agent
 
