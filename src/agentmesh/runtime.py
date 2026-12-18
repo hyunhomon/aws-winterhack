@@ -81,7 +81,12 @@ async def invoke(agent_id: str, payload: dict, services: Services, *, log=logger
     return {"agent": entry.name, **failure}
 
 
-def receive_payload(agent_id: str, text: str) -> dict:
+def receive_payload(agent_id: str, text: str, recipient_address: str | None = None) -> dict:
+    text = text.strip()
+    # ASI:One includes the selected agent's address as a leading mention in ACP text.
+    parts = text.split(maxsplit=1)
+    if recipient_address and len(parts) == 2 and parts[0].removeprefix("@") == recipient_address:
+        text = parts[1]
     if text.startswith(("{", "[", JSON_FENCE)):
         return load_object(text)
     if text.lower() in ("ping", "help", "hello", "hi"):
@@ -150,7 +155,8 @@ def attach_protocol(agent: Agent, agent_id: str, *, publish_manifest: bool = Tru
             service = Services(lambda address, payload, timeout: call_peer(
                 ctx, address, payload, timeout, hops,
             ))
-            result = await invoke(agent_id, receive_payload(agent_id, text), service, log=ctx.logger)
+            payload = receive_payload(agent_id, text, ctx.agent.address)
+            result = await invoke(agent_id, payload, service, log=ctx.logger)
         except ValueError as exc:
             result = error_result("invalid_request", str(exc))
         try:

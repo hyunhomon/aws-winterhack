@@ -20,6 +20,17 @@ def test_accepts_fenced_chat_and_plain_text():
     assert receive_payload("doc", "Minutes") == {"text": "Minutes"}
 
 
+@pytest.mark.parametrize("prefix", ["", "@"])
+def test_accepts_asi_recipient_prefix(prefix):
+    recipient = "agent1qf0mstl0dm43qesegkvcw8nl4mlahftmcmn88y2w5896upgddlxmjerxnee"
+    body = '{"format":"csv","input":"name,score\\nMesh,8"}'
+    assert receive_payload("bridge", f"{prefix}{recipient} {body}", recipient) == {
+        "format": "csv", "input": "name,score\nMesh,8",
+    }
+    assert receive_payload("doc", f"{prefix}{recipient} Minutes", recipient) == {"text": "Minutes"}
+    assert receive_payload("doc", "@someone Minutes", recipient) == {"text": "@someone Minutes"}
+
+
 async def test_all_agents_report_identity_and_usage_without_network(tmp_path: Path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     from agentmesh.cli import seed_for
