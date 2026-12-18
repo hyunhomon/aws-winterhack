@@ -36,12 +36,10 @@ Send JSON as `TextContent` in a Fetch.ai `ChatMessage`. The receiver acknowledge
 
 Replace `<Bridge address>` with the published address in the table. For AgentFlow, groups in `stages` run sequentially, steps within a group run in parallel, and a step can set `retries`, `fallback`, and `timeout_seconds`. To pass an earlier result into a later input, use `{"$from":"parse","$path":["result","data"]}`.
 
-In ASI:One, the verified hosted AgentBridge example is the following plain-text request. The JSON example above is verified over direct ACP. The hosted deployment of the ASI:One recipient-prefix fix is pending Agentverse CLI sign-in.
+The hosted AgentBridge accepts the CSV request above directly in ASI:One. For JSON input, send the following request. A numeric `score` passes validation. A string value such as `"11"` returns a type error at `score`.
 
-```text
-Winterhack example
-Name: Winterhack
-Score: 8
+```json
+{"format":"json","input":{"name":"Mesh","score":11},"schema":{"type":"object","required":["score"],"properties":{"score":{"type":"integer"}}}}
 ```
 
 AgentBridge accepts CSV, JSON, structured fields, and text with a bounded JSON Schema subset. AgentSearch defaults to live Wikipedia search and extracts public URLs. Select `provider: "tavily"` for web-wide results after configuring `TAVILY_API_KEY`. AgentAPI inspects OpenAPI JSON and calls unauthenticated HTTPS GET endpoints. AgentDoc supports text PDFs, DOCX, Markdown and plain text, and can use ASI:One for optional summaries. AgentCanvas creates procedural graphics and accepts PNG, JPEG, or WebP for editing and conversion. AgentPitch generates a script, storyboard and SRT. Set `render_video: true` to return a silent captioned MP4. Use `agentmesh exec` for full media payloads as Base64.

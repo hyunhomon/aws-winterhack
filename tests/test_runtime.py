@@ -31,6 +31,17 @@ def test_accepts_asi_recipient_prefix(prefix):
     assert receive_payload("doc", "@someone Minutes", recipient) == {"text": "@someone Minutes"}
 
 
+@pytest.mark.parametrize("handle", ["agentmesh-bridge", "@agentmesh-bridge"])
+@pytest.mark.parametrize("format_name", ["csv", "json"])
+def test_accepts_asi_handle_only_for_the_target_agent(handle, format_name):
+    body = f'{{"format":"{format_name}","input":"Mesh"}}'
+    assert receive_payload("bridge", f"{handle} {body}") == {
+        "format": format_name, "input": "Mesh",
+    }
+    other = f"@agentmesh-flow {body}"
+    assert receive_payload("bridge", other) == {"input": other}
+
+
 async def test_all_agents_report_identity_and_usage_without_network(tmp_path: Path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     from agentmesh.cli import seed_for
