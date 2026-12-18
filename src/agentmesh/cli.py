@@ -55,7 +55,7 @@ def _parser():
     execute.add_argument("agent", choices=CATALOG)
     execute.add_argument("payload", nargs="?", help="JSON object, or read it from stdin")
     run = commands.add_parser("run")
-    run.add_argument("agent", choices=[*CATALOG, "all"])
+    run.add_argument("agents", nargs="+", choices=[*CATALOG, "all"])
     run.add_argument("--port", type=int, default=8000)
     route = run.add_mutually_exclusive_group()
     route.add_argument("--endpoint", help="Public URL to the uAgents /submit route")
@@ -79,19 +79,22 @@ def main() -> int:
         result = asyncio.run(invoke(args.agent, payload, Services()))
         print(json.dumps(result, indent=2, allow_nan=False))
         return 0 if result["ok"] else 1
-    elif args.agent == "all":
+    elif len(args.agents) > 1 or args.agents == ["all"]:
         if args.mailbox:
             parser.error("Run mailbox identities in separate processes")
+        if "all" in args.agents and args.agents != ["all"]:
+            parser.error("Use either all or a list of individual agents")
+        keys = list(CATALOG) if args.agents == ["all"] else list(dict.fromkeys(args.agents))
         agents = [
             make_agent(key, args.port, args.endpoint, publish_manifest=bool(args.endpoint))
-            for key in CATALOG
+            for key in keys
         ]
         bureau = Bureau(port=args.port, endpoint=args.endpoint)
         for agent in agents:
             bureau.add(agent)
         bureau.run()
     else:
-        make_agent(args.agent, args.port, args.endpoint, args.mailbox,
+        make_agent(args.agents[0], args.port, args.endpoint, args.mailbox,
                    publish_manifest=bool(args.endpoint or args.mailbox)).run()
     return 0
 

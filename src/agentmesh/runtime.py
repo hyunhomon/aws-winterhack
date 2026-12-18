@@ -59,15 +59,14 @@ def chat_preview(value):
     return value
 
 
-async def invoke(agent_id: str, payload: dict, services: Services) -> dict:
+async def invoke(agent_id: str, payload: dict, services: Services, *, log=logger) -> dict:
     entry = CATALOG[agent_id]
     if payload.get("action") in ("ping", "help"):
         return {"ok": True, "agent": entry.name, "result": {
             "status": "ready", "description": entry.description, "example": entry.example,
         }}
     try:
-        async with asyncio.timeout(90):
-            result = await load_runner(agent_id)(payload, services)
+        result = await asyncio.wait_for(load_runner(agent_id)(payload, services), timeout=90)
         json_text(result)
         return {"ok": True, "agent": entry.name, "result": result}
     except TimeoutError:
@@ -76,8 +75,8 @@ async def invoke(agent_id: str, payload: dict, services: Services) -> dict:
         failure = error_result("peer_error", str(exc))
     except (ValueError, RecursionError) as exc:
         failure = error_result("invalid_request", str(exc)[:350])
-    except Exception:
-        logger.exception("%s failed", entry.name)
+    except Exception as exc:
+        log.error(f"{entry.name} failed ({type(exc).__name__}): {exc}")
         failure = error_result("execution_error", "The agent could not complete the request")
     return {"agent": entry.name, **failure}
 
@@ -151,7 +150,7 @@ def attach_protocol(agent: Agent, agent_id: str, *, publish_manifest: bool = Tru
             service = Services(lambda address, payload, timeout: call_peer(
                 ctx, address, payload, timeout, hops,
             ))
-            result = await invoke(agent_id, receive_payload(agent_id, text), service)
+            result = await invoke(agent_id, receive_payload(agent_id, text), service, log=ctx.logger)
         except ValueError as exc:
             result = error_result("invalid_request", str(exc))
         try:
@@ -165,8 +164,8 @@ def attach_protocol(agent: Agent, agent_id: str, *, publish_manifest: bool = Tru
                 MetadataContent({"agentmesh_reply_to": str(message.msg_id)}),
                 EndSessionContent(),
             ]))
-        except Exception:
-            logger.exception("%s could not send a chat response", CATALOG[agent_id].name)
+        except Exception as exc:
+            ctx.logger.error(f"{CATALOG[agent_id].name} could not send a chat response: {exc}")
 
     @protocol.on_message(ChatMessage)
     async def on_chat(ctx: Context, sender: str, message: ChatMessage):
@@ -186,6 +185,9 @@ def attach_protocol(agent: Agent, agent_id: str, *, publish_manifest: bool = Tru
                 TextContent(json_text(error_result("busy", "Agent is busy. Retry shortly."))),
                 EndSessionContent(),
             ]))
+            return
+        if agent_id not in ("probe", "flow"):
+            await respond(ctx, sender, message, text)
             return
         task = asyncio.create_task(respond(ctx, sender, message, text))
         jobs.add(task)
