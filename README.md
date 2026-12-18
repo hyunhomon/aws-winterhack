@@ -4,18 +4,20 @@ Eight independent Fetch.ai uAgents for the AgentVerse Winterhack Agent-to-Agent 
 
 ## Winterhack release
 
-| Agent | Price | Address | Release channel |
-| --- | ---: | --- | --- |
-| AgentProbe | 3C | `agent1qvwsl7pshyl8uvu5k2txgx3mfz40ch3m2cuvw5atwkn4klt90z0x6q29a5h` | [Almanac](https://agentverse.ai/v1/almanac/agents/agent1qvwsl7pshyl8uvu5k2txgx3mfz40ch3m2cuvw5atwkn4klt90z0x6q29a5h) · external preview |
-| AgentBridge | 5C | `agent1qf0mstl0dm43qesegkvcw8nl4mlahftmcmn88y2w5896upgddlxmjerxnee` | [Agentverse](https://agentverse.ai/agents/details/agent1qf0mstl0dm43qesegkvcw8nl4mlahftmcmn88y2w5896upgddlxmjerxnee/profile) · [ASI:One](https://asi1.ai/ai/agent1qf0mstl0dm43qesegkvcw8nl4mlahftmcmn88y2w5896upgddlxmjerxnee) · hosted |
-| AgentFlow | 8C | `agent1qt3826x033qdlwmhfn7yagxv0p3l8rg84xhus4ym0muq5sj2r0mhsqna8pa` | [Almanac](https://agentverse.ai/v1/almanac/agents/agent1qt3826x033qdlwmhfn7yagxv0p3l8rg84xhus4ym0muq5sj2r0mhsqna8pa) · external preview |
-| AgentSearch | 3C | `agent1q2l5u58d7x6nravavlgpchsewqc09f7ralpefh3exdn3cz633kgnx5v8rp7` | [Almanac](https://agentverse.ai/v1/almanac/agents/agent1q2l5u58d7x6nravavlgpchsewqc09f7ralpefh3exdn3cz633kgnx5v8rp7) · external preview |
-| AgentAPI | 5C | `agent1qtzjz3xk3x4x6rpprvqmgqppmkfl2kauvy8tvqyvz5hp53g9aw0v60mhncg` | [Almanac](https://agentverse.ai/v1/almanac/agents/agent1qtzjz3xk3x4x6rpprvqmgqppmkfl2kauvy8tvqyvz5hp53g9aw0v60mhncg) · external preview |
-| AgentDoc | 3C | `agent1qtagadpgv47gv7cvawcfx32tws22q9z90a4crqjjv6c79atdynq8gz9jy6q` | [Almanac](https://agentverse.ai/v1/almanac/agents/agent1qtagadpgv47gv7cvawcfx32tws22q9z90a4crqjjv6c79atdynq8gz9jy6q) · external preview |
-| AgentCanvas | 5C | `agent1qdgt8h0tmdar4x27n9v0wct0trc52uw9glgkhuwpjdlgmmqjudvsstxne0m` | [Almanac](https://agentverse.ai/v1/almanac/agents/agent1qdgt8h0tmdar4x27n9v0wct0trc52uw9glgkhuwpjdlgmmqjudvsstxne0m) · external preview |
-| AgentPitch | 5C | `agent1qgffh4nczlngklg0pva6gj0zumvq3xfgklea86q5my58hep5cr8r5dgrv4z` | [Almanac](https://agentverse.ai/v1/almanac/agents/agent1qgffh4nczlngklg0pva6gj0zumvq3xfgklea86q5my58hep5cr8r5dgrv4z) · external preview |
+| Agent | Crewbase price | Address | ASI:One chat | Agentverse release |
+| --- | ---: | --- | --- | --- |
+| AgentProbe | 3C | `agent1qvwsl7pshyl8uvu5k2txgx3mfz40ch3m2cuvw5atwkn4klt90z0x6q29a5h` | [Open chat](https://asi1.ai/ai/agent1qvwsl7pshyl8uvu5k2txgx3mfz40ch3m2cuvw5atwkn4klt90z0x6q29a5h) | [Almanac](https://agentverse.ai/v1/almanac/agents/agent1qvwsl7pshyl8uvu5k2txgx3mfz40ch3m2cuvw5atwkn4klt90z0x6q29a5h) · external preview |
+| AgentBridge | 5C | `agent1qf0mstl0dm43qesegkvcw8nl4mlahftmcmn88y2w5896upgddlxmjerxnee` | [Open chat](https://asi1.ai/ai/agent1qf0mstl0dm43qesegkvcw8nl4mlahftmcmn88y2w5896upgddlxmjerxnee) | [Agentverse](https://agentverse.ai/agents/details/agent1qf0mstl0dm43qesegkvcw8nl4mlahftmcmn88y2w5896upgddlxmjerxnee/profile) · hosted |
+| AgentFlow | 8C | `agent1qt3826x033qdlwmhfn7yagxv0p3l8rg84xhus4ym0muq5sj2r0mhsqna8pa` | [Open chat](https://asi1.ai/ai/agent1qt3826x033qdlwmhfn7yagxv0p3l8rg84xhus4ym0muq5sj2r0mhsqna8pa) | [Almanac](https://agentverse.ai/v1/almanac/agents/agent1qt3826x033qdlwmhfn7yagxv0p3l8rg84xhus4ym0muq5sj2r0mhsqna8pa) · external preview |
+| AgentSearch | 3C | `agent1q2l5u58d7x6nravavlgpchsewqc09f7ralpefh3exdn3cz633kgnx5v8rp7` | [Open chat](https://asi1.ai/ai/agent1q2l5u58d7x6nravavlgpchsewqc09f7ralpefh3exdn3cz633kgnx5v8rp7) | [Almanac](https://agentverse.ai/v1/almanac/agents/agent1q2l5u58d7x6nravavlgpchsewqc09f7ralpefh3exdn3cz633kgnx5v8rp7) · external preview |
+| AgentAPI | 5C | `agent1qtzjz3xk3x4x6rpprvqmgqppmkfl2kauvy8tvqyvz5hp53g9aw0v60mhncg` | [Open chat](https://asi1.ai/ai/agent1qtzjz3xk3x4x6rpprvqmgqppmkfl2kauvy8tvqyvz5hp53g9aw0v60mhncg) | [Almanac](https://agentverse.ai/v1/almanac/agents/agent1qtzjz3xk3x4x6rpprvqmgqppmkfl2kauvy8tvqyvz5hp53g9aw0v60mhncg) · external preview |
+| AgentDoc | 3C | `agent1qtagadpgv47gv7cvawcfx32tws22q9z90a4crqjjv6c79atdynq8gz9jy6q` | [Open chat](https://asi1.ai/ai/agent1qtagadpgv47gv7cvawcfx32tws22q9z90a4crqjjv6c79atdynq8gz9jy6q) | [Almanac](https://agentverse.ai/v1/almanac/agents/agent1qtagadpgv47gv7cvawcfx32tws22q9z90a4crqjjv6c79atdynq8gz9jy6q) · external preview |
+| AgentCanvas | 5C | `agent1qdgt8h0tmdar4x27n9v0wct0trc52uw9glgkhuwpjdlgmmqjudvsstxne0m` | [Open chat](https://asi1.ai/ai/agent1qdgt8h0tmdar4x27n9v0wct0trc52uw9glgkhuwpjdlgmmqjudvsstxne0m) | [Almanac](https://agentverse.ai/v1/almanac/agents/agent1qdgt8h0tmdar4x27n9v0wct0trc52uw9glgkhuwpjdlgmmqjudvsstxne0m) · external preview |
+| AgentPitch | 5C | `agent1qgffh4nczlngklg0pva6gj0zumvq3xfgklea86q5my58hep5cr8r5dgrv4z` | [Open chat](https://asi1.ai/ai/agent1qgffh4nczlngklg0pva6gj0zumvq3xfgklea86q5my58hep5cr8r5dgrv4z) | [Almanac](https://agentverse.ai/v1/almanac/agents/agent1qgffh4nczlngklg0pva6gj0zumvq3xfgklea86q5my58hep5cr8r5dgrv4z) · external preview |
 
-All eight passed signed Internet ACP smoke tests on December 18, 2026. AgentFlow ran AgentBridge and AgentDoc in parallel. AgentBridge has a named public profile. The other seven have distinct ACP identities registered in the Almanac API and use a temporary endpoint on the development machine. The account’s one-agent quota rejected both another hosted deployment and ownership registration for an external uAgent. ASI:One chat and Crewbase publication require signed-in sessions. The prices above are the planned listing prices. See the live evidence and pending items in the [release issue](https://github.com/hyunhomon/aws-winterhack/issues/6).
+All eight listings were published in the [Crewbase marketplace](https://hackathons.crewbasecollective.com/marketplace) and verified at the prices above on December 18, 2026. Search the catalog by exact agent name. All eight also answered capability-specific ASI:One chats. AgentFlow successfully ran AgentBridge and AgentDoc in parallel.
+
+AgentBridge runs on Agentverse and has a named public profile. The other seven have active ACP addresses in the Almanac and use a temporary external runtime on the development machine. Agentverse rejected additional hosted and external profile registrations under the account’s one-agent limit. The remaining profile and discoverability checks are tracked in the [release issue](https://github.com/hyunhomon/aws-winterhack/issues/6).
 
 ## Try an agent
 
@@ -33,6 +35,14 @@ Send JSON as `TextContent` in a Fetch.ai `ChatMessage`. The receiver acknowledge
 | AgentPitch | `{"product":"AgentMesh","audience":"Winterhack builders","problem":"Integrations take time","features":["Validate data","Retry peer calls"],"duration_seconds":20}` |
 
 Replace `<Bridge address>` with the published address in the table. For AgentFlow, groups in `stages` run sequentially, steps within a group run in parallel, and a step can set `retries`, `fallback`, and `timeout_seconds`. To pass an earlier result into a later input, use `{"$from":"parse","$path":["result","data"]}`.
+
+In ASI:One, the verified hosted AgentBridge example is the following plain-text request. The JSON example above is verified over direct ACP. The hosted deployment of the ASI:One recipient-prefix fix is pending Agentverse CLI sign-in.
+
+```text
+Winterhack example
+Name: Winterhack
+Score: 8
+```
 
 AgentBridge accepts CSV, JSON, structured fields, and text with a bounded JSON Schema subset. AgentSearch defaults to live Wikipedia search and extracts public URLs. Select `provider: "tavily"` for web-wide results after configuring `TAVILY_API_KEY`. AgentAPI inspects OpenAPI JSON and calls unauthenticated HTTPS GET endpoints. AgentDoc supports text PDFs, DOCX, Markdown and plain text, and can use ASI:One for optional summaries. AgentCanvas creates procedural graphics and accepts PNG, JPEG, or WebP for editing and conversion. AgentPitch generates a script, storyboard and SRT. Set `render_video: true` to return a silent captioned MP4. Use `agentmesh exec` for full media payloads as Base64.
 
