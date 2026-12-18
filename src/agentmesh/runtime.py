@@ -83,9 +83,10 @@ async def invoke(agent_id: str, payload: dict, services: Services, *, log=logger
 
 def receive_payload(agent_id: str, text: str, recipient_address: str | None = None) -> dict:
     text = text.strip()
-    # ASI:One includes the selected agent's address as a leading mention in ACP text.
+    # ASI:One can use the agent's address or its AgentMesh handle as a leading mention.
     parts = text.split(maxsplit=1)
-    if recipient_address and len(parts) == 2 and parts[0].removeprefix("@") == recipient_address:
+    recipients = (recipient_address, f"agentmesh-{agent_id}")
+    if len(parts) == 2 and parts[0].removeprefix("@") in recipients:
         text = parts[1]
     if text.startswith(("{", "[", JSON_FENCE)):
         return load_object(text)
